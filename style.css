@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 }
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
-.logo svg{width:30px;height:30px}
+.logo svg,.logo img{width:30px;height:30px;border-radius:8px}
 .logo b{color:var(--accent)}
 .nav{display:flex;gap:24px;align-items:center}
 .nav a{text-decoration:none;color:var(--muted);font-size:15px}
@@ -75,7 +75,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
   padding:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
 }
 .phone .head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.phone .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800}
+.phone .ava{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
 .phone .head small{display:block;color:var(--muted);font-size:12px}
 .msg{max-width:85%;padding:10px 14px;border-radius:16px;margin-bottom:8px;font-size:15px;line-height:1.45}
 .msg.her{background:#2a2435;border-bottom-left-radius:4px}
