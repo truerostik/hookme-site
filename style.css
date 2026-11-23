@@ -5,7 +5,7 @@
   --line:#2c2638;
   --text:#f3f0f7;
   --muted:#a59db3;
-  --accent:#ff4f7b;
+  --accent:#ff3b4e;
   --accent-2:#ffb547;
   --radius:18px;
   --max:1080px;
@@ -43,10 +43,10 @@ img{max-width:100%;display:block}
 /* buttons */
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  background:linear-gradient(135deg,var(--accent),#ff7a59);
+  background:linear-gradient(135deg,var(--accent),#ff6a3d);
   color:#fff;text-decoration:none;font-weight:700;
   padding:14px 26px;border-radius:999px;
-  box-shadow:0 10px 30px -10px rgba(255,79,123,.6);
+  box-shadow:0 10px 30px -10px rgba(255,59,78,.6);
   transition:transform .15s ease;
 }
 .btn:hover{transform:translateY(-2px)}
@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
 .hero{padding:80px 0 60px;position:relative;overflow:hidden}
 .hero::before{
   content:"";position:absolute;inset:-200px -200px auto auto;width:600px;height:600px;
-  background:radial-gradient(circle,rgba(255,79,123,.25),transparent 65%);
+  background:radial-gradient(circle,rgba(255,59,78,.25),transparent 65%);
   pointer-events:none;
 }
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -100,7 +100,7 @@ section{padding:72px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
-.num{width:36px;height:36px;border-radius:12px;background:rgba(255,79,123,.15);color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.num{width:36px;height:36px;border-radius:12px;background:rgba(255,59,78,.15);color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
 .icon{font-size:26px;margin-bottom:12px}
 
 /* pricing */
@@ -110,7 +110,7 @@ section{padding:72px 0}
 .price .amount span{font-size:16px;color:var(--muted);font-weight:500}
 .price ul{list-style:none;margin:16px 0 0;color:var(--muted);font-size:15px}
 .price li{padding:6px 0;border-top:1px solid var(--line)}
-.price.hot{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,79,123,.12),var(--card) 60%)}
+.price.hot{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,59,78,.12),var(--card) 60%)}
 .badge{align-self:flex-start;font-size:12px;font-weight:700;background:var(--accent);color:#fff;padding:3px 10px;border-radius:999px;margin-bottom:10px}
 
 /* faq */
@@ -123,7 +123,7 @@ details p{color:var(--muted);margin-top:10px;font-size:15px}
 
 /* cta */
 .cta{text-align:center}
-.cta .card{padding:48px 24px;background:linear-gradient(135deg,rgba(255,79,123,.18),rgba(255,181,71,.08));border-color:rgba(255,79,123,.4)}
+.cta .card{padding:48px 24px;background:linear-gradient(135deg,rgba(255,59,78,.18),rgba(255,181,71,.08));border-color:rgba(255,59,78,.4)}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
