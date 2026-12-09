@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): эти файлы — рабочие, на сайт не выкладываются.
+# Папки с точкой в начале (.impeccable, .agents, .playwright…) Jekyll и так пропускает.
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - skills-lock.json
