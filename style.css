@@ -90,6 +90,7 @@ html{scrollbar-color:#2A1416 var(--bg-deep)}
 /* зерно: один неподвижный слой под всем контентом, не анимируется */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.6;background:url(img/grain.png)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[hidden]{display:none !important}   /* скрытое не должно проявляться из-за display у класса */
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:var(--gutter);top:-100px;z-index:10;background:var(--ink);color:var(--bg);padding:12px 16px}
@@ -331,63 +332,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .tabs-on .case[hidden]{display:none}
 .tabs-on .case:not([hidden]){animation:fade-in 300ms var(--ease-out)}
 
-/* ---------- 5.5 Анатомия ответа ---------- */
-.anatomy-title{font-family:var(--serif);font-weight:500;font-size:var(--step-d2);line-height:1;margin-bottom:var(--s4)}
-/* промежуток с выносками: от 72 до 280 px — сколько остаётся от ширины контейнера */
-.anatomy-board{--lead:clamp(72px, calc(100vw - 2 * var(--pad) - 1000px), 280px);display:grid;grid-template-columns:minmax(0,1fr) var(--lead) minmax(0,360px)}
-.reply-part{grid-column:1;position:relative;z-index:1;background:var(--bg-2);border-inline:1px solid var(--hairline);padding:var(--s2) var(--s4) var(--s2) var(--s3);font-size:15px;line-height:1.45}
-.reply-part:first-of-type{border-top:1px solid var(--hairline);border-radius:18px 18px 0 0;padding-top:var(--s3)}
-.reply-copy{border-bottom:1px solid var(--hairline);border-radius:0 0 18px 18px;padding-bottom:var(--s3)}
-.reply-part::after{content:attr(data-n);position:absolute;right:-14px;top:var(--s2);width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);
-  display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--accent);z-index:1}
-.reply-part:first-of-type::after{top:var(--s3)}
-.reply-read .glyph{margin-right:6px}
-.reply-opt{padding:10px 0;border-top:1px solid var(--hairline)}
-.reply-opt:first-child{border-top:0;padding-top:0}
-.reply-opt .k{display:block;font-size:12px;color:var(--ink-2)}
-.reply-why{font-size:14px;color:var(--ink-2)}
-.reply-why .star{margin:0 6px 0 0}
-.reply-tools,.reply-copy{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:6px}
-.reply-tools span,.reply-copy span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgb(244 241 236 / .07);font-size:13px}
-.reply-copy svg{width:12px;height:12px}
-.note{grid-column:3;position:relative;padding:var(--s2) 0 var(--s2);color:var(--ink-2);font-size:15px;line-height:1.45;counter-increment:note}
-.anatomy-board{counter-reset:note}
-.note::before{content:"";position:absolute;left:calc(var(--lead) * -1 + 14px);right:calc(100% + 10px);top:calc(var(--s2) + 14px);height:1px;background:var(--accent)}
-.reply-part:first-of-type + .note::before{top:calc(var(--s3) + 14px)}
-.reply-part:first-of-type + .note{padding-top:var(--s3)}
-.note b{display:block;font-family:var(--serif);font-size:var(--step-d3);line-height:1;margin-bottom:6px}
-
-/* ---------- 5.6 Она не поймёт ---------- */
-.manifest{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);align-content:center;row-gap:var(--s5)}
-.manifest-title{grid-column:1 / -1;font-family:var(--serif);font-weight:500;font-size:var(--step-d1);line-height:.95;letter-spacing:-.015em;max-width:14ch}
-.manifest-body{grid-column:7 / span 5;color:var(--ink-2)}
-.manifest-body p{max-width:40ch;margin-bottom:var(--s4)}
-.tips{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
-.tips li{font-size:var(--step-micro);letter-spacing:.14em;text-transform:uppercase}
-
-/* ---------- 5.7 Что ещё умеет ---------- */
-.skills{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap)}
-.skills-title{grid-column:1 / -1;font-family:var(--serif);font-weight:500;font-size:var(--step-d2);line-height:1;margin-bottom:var(--s4)}
-.skill-list{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);row-gap:var(--s5)}
-.skill{grid-column:span 4;border-top:1px solid var(--hairline);padding-top:var(--s3)}
-.skill h3{font-family:var(--serif);font-weight:500;font-size:var(--step-d3);line-height:1.1;margin-bottom:var(--s1)}
-.skill p{color:var(--ink-2);max-width:34ch}
-.skill-lg{grid-column:1 / span 7;grid-row:span 2}
-.skill-lg h3{font-size:var(--step-d1);line-height:.95;letter-spacing:-.015em;margin-bottom:var(--s3);max-width:12ch}
-.skill-lg + .skill{grid-column:9 / span 4}
-.skill-lg + .skill + .skill{grid-column:9 / span 4}
-.skill-md{grid-column:5 / span 8}
-.skill-md h3{font-size:var(--step-d2);line-height:1}
-
-/* ---------- 5.8 Как начать ---------- */
-.steps-title{font-family:var(--serif);font-weight:500;font-size:var(--step-d2);line-height:1;margin-bottom:var(--s4)}
-.step-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--col-gap)}
-.step-list li{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);align-items:baseline}
-.step-n{grid-row:span 2;font-family:var(--serif);font-size:var(--step-d1);line-height:.8;color:var(--accent);font-variant-numeric:lining-nums}
-.step-list h3{font-size:var(--step-ui);font-weight:600}
-.step-list p{color:var(--ink-2);font-size:15px}
-
 /* ---------- 5.9 Цены ---------- */
+.price-steps{margin-bottom:var(--s3);font-size:15px;color:var(--ink-2)}
+.price-steps span{margin:0 .35em;color:var(--accent)}
 .price-title{font-family:var(--serif);font-weight:500;font-size:var(--step-d1);line-height:.95;letter-spacing:-.015em;max-width:12ch}
 .price-sub{color:var(--ink-2);margin:var(--s3) 0 var(--s4)}
 .tariffs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--col-gap);align-items:end}
@@ -438,6 +385,17 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 .foot-legal{grid-column:1 / -1;font-size:13px;line-height:1.6}
 .foot-legal a{text-underline-offset:3px}
+
+/* ---------- Закреплённая кнопка (только телефон) ---------- */
+.sticky-cta{display:none}
+@media (max-width:760px){
+  .sticky-cta:not([hidden]){display:flex;position:fixed;left:12px;right:12px;z-index:39;width:auto;
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px) + var(--cookie-h, 0px));
+    box-shadow:0 14px 32px -12px rgb(0 0 0 / .9);
+    opacity:0;transform:translateY(calc(100% + 24px));pointer-events:none;
+    transition:transform 320ms var(--ease-out), opacity 200ms var(--ease-out), bottom 200ms var(--ease-out)}
+  .sticky-cta.is-shown{opacity:1;transform:none;pointer-events:auto}
+}
 
 /* ---------- Плашка о cookies ---------- */
 .cookie{position:fixed;left:var(--gutter);bottom:var(--gutter);z-index:40;max-width:440px;display:flex;align-items:center;gap:var(--s2);
@@ -585,7 +543,7 @@ section{position:relative;padding:var(--sec) var(--pad)}
   .phone{--w:300px;border-radius:42px;aspect-ratio:9/19.5}
   .screen{font-size:13px;line-height:1.38}
 
-  .fail,.pains,.rewind,.cases,.manifest,.skills,.faq{display:flex;flex-direction:column;align-items:stretch}
+  .fail,.pains,.rewind,.cases,.faq{display:flex;flex-direction:column;align-items:stretch}
   .cases-title{margin-bottom:var(--s4)}
   .case-her,.case-his{max-width:92%}
   .fail{row-gap:var(--s4);justify-content:center;min-height:0}
@@ -603,22 +561,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 
   .rewind-stage{margin-top:var(--s5)}
 
-  .anatomy .anatomy-board{display:flex;flex-direction:column;margin-left:0}
-  .reply-part{order:0;padding-right:var(--s5)}
-  .reply-part::after{right:var(--s2)}
-  .note{order:1;padding-left:40px}
-  .reply-part:first-of-type + .note{padding-top:var(--s2)}
-  .note:nth-of-type(2){margin-top:var(--s4)}
-  .note::before{content:counter(note);left:0;right:auto;top:var(--s2);width:26px;height:26px;border-radius:50%;background:none;border:1px solid var(--accent);
-    display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--accent)}
-  .reply-part:first-of-type + .note::before{top:var(--s2)}
 
-  .manifest-body{margin-top:var(--s4)}
 
-  .skill-list{display:flex;flex-direction:column;row-gap:var(--s4)}
-  .skill-lg h3{font-size:var(--step-d2)}
 
-  .step-list{grid-template-columns:1fr;row-gap:var(--s4)}
 
   .price-sub{margin-bottom:var(--s4)}
   .tariffs{grid-template-columns:1fr;row-gap:var(--s3)}

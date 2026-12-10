@@ -56,6 +56,38 @@ if (heroStar && heroCta && !reduceMotion) {
   heroCta.addEventListener('animationend', () => heroCta.classList.remove('is-nudge'), { once: true });
 }
 
+// ---------- Закреплённая кнопка на телефоне ----------
+// Видна, когда на экране нет ни первого экрана, ни другой кнопки, ни финала, ни подвала.
+// Поднимается над плашкой cookies, пока та открыта.
+const sticky = document.querySelector('.sticky-cta');
+
+const setCookieOffset = () => {
+  const open = cookie && !cookie.hidden;
+  document.documentElement.style.setProperty('--cookie-h', open ? cookie.offsetHeight + 12 + 'px' : '0px');
+};
+
+if (sticky && 'IntersectionObserver' in window) {
+  sticky.hidden = false;
+  sticky.inert = true;
+  setCookieOffset();
+  if (cookie) cookie.querySelector('.cookie-ok').addEventListener('click', setCookieOffset);
+
+  const onScreen = new Set();
+  const update = () => {
+    const show = onScreen.size === 0;
+    sticky.classList.toggle('is-shown', show);
+    sticky.inert = !show;
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    }
+    update();
+  });
+  document.querySelectorAll('.hero, .final, .foot, main .cta').forEach((el) => io.observe(el));
+}
+
 // ---------- «Другие ситуации»: вкладки ----------
 // Без JS все четыре ситуации видны подряд. С JS — вкладки: клик или стрелки ←/→, Home/End.
 const tabsRoot = document.querySelector('.cases');
