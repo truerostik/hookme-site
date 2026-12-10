@@ -332,6 +332,14 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .tabs-on .case[hidden]{display:none}
 .tabs-on .case:not([hidden]){animation:fade-in 300ms var(--ease-out)}
 
+/* ---------- 5.7 Что ещё умеет: три пункта в ряд ---------- */
+.skills{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap)}
+.skills-title{grid-column:1 / span 4;font-family:var(--serif);font-weight:500;font-size:var(--step-d2);line-height:1;align-self:start}
+.skill-list{grid-column:5 / span 8;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--col-gap)}
+.skill{border-top:1px solid var(--hairline);padding-top:var(--s3)}
+.skill h3{font-family:var(--serif);font-weight:500;font-size:var(--step-d3);line-height:1.1;margin-bottom:var(--s1)}
+.skill p{color:var(--ink-2);font-size:15px;line-height:1.5}
+
 /* ---------- 5.9 Цены ---------- */
 .price-steps{margin-bottom:var(--s3);font-size:15px;color:var(--ink-2)}
 .price-steps span{margin:0 .35em;color:var(--accent)}
@@ -543,7 +551,7 @@ section{position:relative;padding:var(--sec) var(--pad)}
   .phone{--w:300px;border-radius:42px;aspect-ratio:9/19.5}
   .screen{font-size:13px;line-height:1.38}
 
-  .fail,.pains,.rewind,.cases,.faq{display:flex;flex-direction:column;align-items:stretch}
+  .fail,.pains,.rewind,.cases,.skills,.faq{display:flex;flex-direction:column;align-items:stretch}
   .cases-title{margin-bottom:var(--s4)}
   .case-her,.case-his{max-width:92%}
   .fail{row-gap:var(--s4);justify-content:center;min-height:0}
@@ -570,6 +578,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
   .tariff-main{order:-1}
 
   .faq-title{margin-bottom:var(--s4)}
+  .skills-title{margin-bottom:var(--s3)}
+  .skill-list{display:flex;flex-direction:column;row-gap:var(--s3)}
+  .skill{padding-top:var(--s2)}
 
   .foot{display:flex;flex-direction:column}
 }
